@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellConnect - Enhanced Mental Health Support Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌐</span>
+                <span class="logo-text">WellConnect</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#skill-swap" class="nav-link">Skill Swap</a></li>
+                <li><a href="#chatbot" class="nav-link">AI Support</a></li>
+                <li><a href="#feedback" class="nav-link">Feedback</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn--outline btn--sm" onclick="openLoginModal()">Login</button>
+                <button class="btn btn--primary btn--sm" onclick="openSignupModal()">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <main id="home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to WellConnect</h1>
+                    <p class="hero-subtitle">Your enhanced mental health companion with advanced AI support</p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg" onclick="navigateToPage('chatbot')">Try Enhanced AI Support</button>
+                        <button class="btn btn--outline btn--lg">Explore All Features</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card" onclick="navigateToPage('skill-swap')">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Skill Exchange</h3>
+                        <p>Connect with others to learn and teach skills in our supportive community.</p>
+                        <button class="btn btn--secondary">Start Learning</button>
+                    </div>
+                    
+                    <div class="feature-card enhanced-feature" onclick="navigateToPage('chatbot')">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Enhanced AI Mental Health Support</h3>
+                        <p>Advanced AI chatbot with emotion detection, breathing exercises, mood tracking, and crisis intervention.</p>
+                        <div class="feature-badges">
+                            <span class="status status--success">24/7 Available</span>
+                            <span class="status status--info">Context Aware</span>
+                        </div>
+                        <button class="btn btn--secondary">Talk to Enhanced AI</button>
+                    </div>
+                    
+                    <div class="feature-card" onclick="navigateToPage('feedback')">
+                        <div class="feature-icon">📝</div>
+                        <h3>Anonymous Feedback</h3>
+                        <p>Share honest thoughts safely in a completely private environment.</p>
+                        <button class="btn btn--secondary">Give Feedback</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Skill Swap Page -->
+    <main id="skill-swap" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Skill Exchange</h1>
+                <p>Learn and teach skills in our community marketplace</p>
+            </div>
+
+            <div class="skill-swap-layout">
+                <div class="skill-form-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Post Your Skills</h3>
+                            <form id="skill-form">
+                                <div class="form-group">
+                                    <label class="form-label">What skill can you teach?</label>
+                                    <input type="text" class="form-control" id="teach-skill" placeholder="e.g., Python Programming">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">What skill do you want to learn?</label>
+                                    <input type="text" class="form-control" id="learn-skill" placeholder="e.g., Graphic Design">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Your Experience Level</label>
+                                    <select class="form-control" id="skill-level">
+                                        <option value="">Select level</option>
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Post Skills</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-marketplace">
+                    <h3>Available Skills</h3>
+                    <div class="skills-grid" id="skills-grid">
+                        <!-- Skills will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Enhanced Chatbot Page -->
+    <main id="chatbot" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Enhanced AI Mental Health Support</h1>
+                <p>Context-aware emotional support with interactive wellness tools</p>
+            </div>
+
+            <div class="enhanced-chatbot-layout">
+                <!-- Chatbot Main Interface -->
+                <div class="chat-main-container">
+                    <!-- Mood Selection Header -->
+                    <div class="mood-selection-header" id="mood-selection">
+                        <h4>How are you feeling today?</h4>
+                        <div class="mood-options">
+                            <button class="mood-btn" data-mood="anxious" onclick="setMood('anxious')">😰 Anxious</button>
+                            <button class="mood-btn" data-mood="stressed" onclick="setMood('stressed')">😣 Stressed</button>
+                            <button class="mood-btn" data-mood="sad" onclick="setMood('sad')">😢 Sad</button>
+                            <button class="mood-btn" data-mood="neutral" onclick="setMood('neutral')">😐 Neutral</button>
+                            <button class="mood-btn" data-mood="happy" onclick="setMood('happy')">😊 Happy</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Container -->
+                    <div class="enhanced-chat-container">
+                        <div class="chat-header">
+                            <div class="chat-status-info">
+                                <span class="chat-status">🤖 Enhanced AI Assistant - Online</span>
+                                <span class="current-mood" id="current-mood-display"></span>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="emergency-btn" onclick="showEmergencyHelp()">🚨 Crisis Help</button>
+                                <button class="tools-btn" onclick="toggleToolsPanel()">🛠️ Tools</button>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages will be populated by JavaScript -->
+                        </div>
+
+                        <!-- Quick Reply Buttons -->
+                        <div class="quick-replies" id="quick-replies">
+                            <button class="quick-reply-btn" onclick="sendQuickReply('I need help with anxiety')">Help with Anxiety</button>
+                            <button class="quick-reply-btn" onclick="sendQuickReply('I am feeling stressed')">Feeling Stressed</button>
+                            <button class="quick-reply-btn" onclick="sendQuickReply('I want breathing exercises')">Breathing Exercises</button>
+                            <button class="quick-reply-btn" onclick="sendQuickReply('Show me coping strategies')">Coping Strategies</button>
+                        </div>
+                        
+                        <div class="chat-input-section">
+                            <div class="chat-disclaimer">
+                                <small>🛡️ This AI provides emotional support but is not a replacement for professional mental health care.</small>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="form-control" id="chat-input" placeholder="Type your message or choose a quick reply above...">
+                                <button class="btn btn--primary" onclick="sendMessage()">
+                                    <span>Send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Tools Panel -->
+                <div class="tools-panel" id="tools-panel">
+                    <!-- Breathing Exercise Tool -->
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <h4>🫁 Breathing Exercise</h4>
+                            <button class="tool-toggle" onclick="toggleBreathingExercise()">Start</button>
+                        </div>
+                        <div class="breathing-exercise" id="breathing-exercise">
+                            <div class="breathing-circle" id="breathing-circle">
+                                <span id="breathing-instruction">Inhale</span>
+                                <span id="breathing-count">4</span>
+                            </div>
+                            <button class="btn btn--secondary btn--sm" onclick="stopBreathingExercise()">Stop</button>
+                        </div>
+                    </div>
+
+                    <!-- Mood Tracker Tool -->
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <h4>📊 Mood Tracker</h4>
+                        </div>
+                        <div class="mood-tracker">
+                            <div class="mood-scale">
+                                <span class="mood-label">Rate your current mood (1-10):</span>
+                                <input type="range" id="mood-slider" min="1" max="10" value="5" oninput="updateMoodDisplay(this.value)">
+                                <div class="mood-scale-labels">
+                                    <span>Very Sad</span>
+                                    <span id="current-mood-value">5</span>
+                                    <span>Very Happy</span>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary btn--sm" onclick="saveMoodEntry()">Log Mood</button>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Resources -->
+                    <div class="tool-card emergency-card">
+                        <div class="tool-header">
+                            <h4>🚨 Crisis Resources</h4>
+                        </div>
+                        <div class="emergency-resources-compact" id="emergency-resources-compact">
+                            <!-- Emergency resources will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Coping Strategies -->
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <h4>💡 Quick Coping Tips</h4>
+                        </div>
+                        <div class="coping-strategies" id="coping-strategies-panel">
+                            <!-- Coping tips will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Anonymous Feedback Page -->
+    <main id="feedback" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Anonymous Feedback</h1>
+                <p>Share your honest thoughts safely - your identity remains completely private</p>
+            </div>
+
+            <div class="feedback-layout">
+                <div class="feedback-form-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="anonymity-badge">
+                                <span class="status status--success">🔒 100% Anonymous</span>
+                            </div>
+                            
+                            <form id="feedback-form">
+                                <div class="form-group">
+                                    <label class="form-label">Your Feedback</label>
+                                    <textarea class="form-control" id="feedback-text" rows="6" placeholder="Share your thoughts, suggestions, or concerns..."></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Category (Optional)</label>
+                                    <div class="checkbox-group" id="feedback-categories">
+                                        <!-- Categories will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn--primary btn--full-width">Submit Feedback</button>
+                            </form>
+                            
+                            <div class="feedback-guidelines">
+                                <h4>Guidelines for Constructive Feedback</h4>
+                                <ul>
+                                    <li>Be specific and provide examples when possible</li>
+                                    <li>Focus on behaviors and situations, not personal attacks</li>
+                                    <li>Suggest solutions or improvements</li>
+                                    <li>Be respectful and considerate</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-dashboard">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Recent Community Feedback</h3>
+                            <p class="text-secondary">Anonymized feedback from our community</p>
+                            <div class="sample-feedback">
+                                <div class="feedback-item">
+                                    <div class="feedback-category">
+                                        <span class="status status--info">Mental Health</span>
+                                    </div>
+                                    <p>"The new AI chatbot is incredibly helpful for managing daily stress."</p>
+                                </div>
+                                <div class="feedback-item">
+                                    <div class="feedback-category">
+                                        <span class="status status--warning">Feature Request</span>
+                                    </div>
+                                    <p>"Would love to see group breathing sessions in the future!"</p>
+                                </div>
+                                <div class="feedback-item">
+                                    <div class="feedback-category">
+                                        <span class="status status--success">Platform</span>
+                                    </div>
+                                    <p>"The mood tracking feature has helped me understand my patterns better."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Us Page -->
+    <main id="about" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>About WellConnect</h1>
+                <p>Building an advanced community for mental wellness and peer support</p>
+            </div>
+
+            <div class="about-content">
+                <section class="mission-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Our Enhanced Mission</h2>
+                            <p>WellConnect now features an advanced AI mental health assistant with emotion detection, personalized responses, and comprehensive wellness tools. We're committed to providing cutting-edge mental health support while maintaining a safe, supportive community environment.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="how-it-works">
+                    <h2>Enhanced Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-explanation">
+                            <h3>🤖 Advanced AI Support</h3>
+                            <p>Context-aware conversations with emotion detection, crisis intervention protocols, and personalized coping strategies based on your needs.</p>
+                        </div>
+                        <div class="feature-explanation">
+                            <h3>🛠️ Interactive Wellness Tools</h3>
+                            <p>Built-in breathing exercises, mood tracking, progressive muscle relaxation, and mindfulness techniques for immediate relief.</p>
+                        </div>
+                        <div class="feature-explanation">
+                            <h3>🚨 Enhanced Safety</h3>
+                            <p>Intelligent crisis detection with immediate access to professional resources and emergency contacts when needed.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="community-guidelines">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>AI Assistant Guidelines</h2>
+                            <ul>
+                                <li><strong>Privacy:</strong> Your conversations are processed securely and not stored permanently</li>
+                                <li><strong>Professional Boundaries:</strong> Our AI provides support but doesn't replace professional therapy</li>
+                                <li><strong>Crisis Support:</strong> Immediate escalation to human resources for emergency situations</li>
+                                <li><strong>Continuous Learning:</strong> Our AI improves through interactions while respecting your privacy</li>
+                                <li><strong>Cultural Sensitivity:</strong> Responses are designed to be inclusive and culturally aware</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to WellConnect</h3>
+                <button class="modal-close" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Password">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join WellConnect</h3>
+                <button class="modal-close" onclick="closeModal('signup-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Password">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="emergency-modal" class="modal hidden">
+        <div class="modal-content emergency-modal">
+            <div class="modal-header">
+                <h3>🚨 Emergency Mental Health Resources</h3>
+                <button class="modal-close" onclick="closeModal('emergency-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-notice">
+                    <p><strong>If you're in immediate danger, please call 911 or go to your nearest emergency room.</strong></p>
+                </div>
+                <div id="emergency-resources">
+                    <!-- Emergency resources will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-message" class="success-toast hidden">
+        <span id="success-text"></span>
+        <button onclick="hideSuccessMessage()">&times;</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
